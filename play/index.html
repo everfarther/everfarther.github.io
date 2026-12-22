@@ -23,19 +23,20 @@
     <div id="intro-fade-overlay"></div>
     <div id="mapTitleCard" class="ef-map-title-card" aria-hidden="true" data-i18n-skip></div>
     <style>
-    .ef-studio-screen { position: fixed; inset: 0; z-index: 10000; display: flex; justify-content: center; align-items: center; background: #000; transition: opacity .5s ease-out; }
-    .ef-studio-screen img { width: auto; height: min(46vh, 60vw, 420px); opacity: 0; transition: opacity .4s ease-out; }
-    .ef-studio-screen.on img { opacity: 1; }
+    .ef-studio-screen { position: fixed; inset: 0; z-index: 10000; display: flex; justify-content: center; align-items: center; background: #000; transition: opacity .9s ease-in-out; }
+    .ef-studio-screen img { width: auto; height: min(30vh, 36vw, 260px); opacity: 0; transition: opacity .8s ease-in-out; }
+    .ef-studio-screen.on img { opacity: 1; transition-delay: .3s; }
+    .ef-studio-screen:is(.off, .out) img { opacity: 0; transition-delay: 0s; }
     .ef-studio-screen.out { opacity: 0; pointer-events: none; }
     </style>
     <div id="studio-screen" class="ef-studio-screen" data-i18n-skip><img src="./images/logo_studio.webp" width="780" height="800" alt="Ray &amp; Block"></div>
     <script>
     (() => {
-        const el = document.getElementById('studio-screen'), img = el.firstElementChild; let t = 0, over = false, held = false;
-        const end = () => { if (over) return; over = true; clearTimeout(t); el.classList.add('out'); setTimeout(() => el.remove(), 500); if (held) window.dispatchEvent(new Event('load')); };
-        const show = () => { if (over || el.classList.contains('on')) return; clearTimeout(t); el.classList.add('on'); t = setTimeout(end, 1800); };
-        if (navigator.webdriver && !/[?&]studio=1\b/.test(location.search)) { over = true; el.remove(); return; }
-        window.addEventListener('load', (e) => { if (!over) { held = true; e.stopImmediatePropagation(); } });
+        const el = document.getElementById('studio-screen'), img = el.firstElementChild; let t = 0, over = false, held = false, ready = false;
+        const end = () => { if (over) return; over = true; clearTimeout(t); el.classList.add('out'); setTimeout(() => el.remove(), 900); setTimeout(() => { ready = true; if (held) window.dispatchEvent(new Event('load')); }, 500); };
+        const show = () => { if (over || el.classList.contains('on')) return; clearTimeout(t); void img.offsetWidth; el.classList.add('on'); t = setTimeout(() => { el.classList.add('off'); t = setTimeout(end, 1100); }, 2300); };
+        if (navigator.webdriver && !/[?&]studio=1\b/.test(location.search)) { el.remove(); return; }
+        window.addEventListener('load', (e) => { if (!ready) { held = true; e.stopImmediatePropagation(); } });
         t = setTimeout(end, 3000); el.addEventListener('pointerdown', end); img.addEventListener('error', end);
         if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show);
     })();

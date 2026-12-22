@@ -25,6 +25,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .hero::before,.end::before{content:"";position:absolute;inset:-8px;background:linear-gradient(rgba(6,14,24,.18),rgba(6,14,24,.28)),url(img/hero.webp) center/cover;filter:blur(2px)}
 nav{position:relative;z-index:3;width:100%;display:flex;justify-content:center;gap:clamp(14px,4vw,44px);padding:18px 16px;font-size:19px}
 nav a{color:#fff;text-decoration:none;padding:8px 2px;text-shadow:0 1px 4px #0b2745cc,0 0 12px #0b274599}nav a:hover{color:var(--gold)}
+h2,.tag{text-wrap:balance}
+#lang{align-self:center;padding:5px 11px;border:2px solid #fff;border-radius:999px;background:#0b274559;color:#fff;font-size:16px;line-height:1.2;cursor:pointer}#lang:hover{color:var(--gold);border-color:var(--gold)}
 .hero h1{position:relative;z-index:2;margin-top:clamp(12px,6vh,64px);width:min(660px,86vw)}
 .demo{position:relative;z-index:3;margin-top:18px;--t:13px;--x:38px;padding:var(--t) var(--x) calc(var(--t) + 2px);-webkit-tap-highlight-color:transparent;border-radius:999px;border:4px solid #0a1a33;background:linear-gradient(#ffd95a,#ffb41f);box-shadow:inset 0 -6px 0 #d98200;color:#0a1a33;font:400 clamp(22px,2.2vw,27px)/1.2 Jua,sans-serif;text-decoration:none}
 .yt{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:#fff;box-shadow:inset 0 -6px 0 #cfd9e4}.yt svg{width:34px;height:auto}
@@ -71,14 +73,14 @@ nav a{color:#fff;text-decoration:none;padding:8px 2px;text-shadow:0 1px 4px #0b2
 .end{position:relative;overflow:hidden;background:#7cc3f5;color:#fff;text-align:center}.end::before{background-position:center,center 72%}.end h2,.end p{position:relative;text-shadow:0 1px 3px #0b2745b3,0 2px 14px #0b2745cc}.end p{font:400 clamp(20px,2vw,25px)/1.4 Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-top:12px}
 footer{background:var(--ink);color:#c4d3e3;text-align:center;font-size:15px;padding:22px}
 @media(max-width:820px){.how .in{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.crew ul{grid-template-columns:repeat(3,minmax(0,1fr))}.mode{grid-template-columns:minmax(0,1fr)}.f3{right:7%;bottom:27%}.f4{display:none}.f1{left:5%;bottom:22%}.f2{left:40%;bottom:4%}}
-@media(max-width:560px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.crew ul{gap:30px 10px}.crew h3{font-size:21px}.crew p{font-size:14px;line-height:1.4}nav{font-size:18px}}
+@media(max-width:560px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.crew ul{gap:30px 10px}.crew h3{font-size:21px}.crew p{font-size:14px;line-height:1.4}nav{font-size:17px;gap:clamp(8px,3.4vw,16px);padding-inline:8px}#lang{font-size:14px;padding:5px 8px}}
 @media(max-height:480px) and (orientation:landscape){.hero{min-height:360px}.hero h1{width:min(360px,50vw);margin-top:4px}.demo{margin-top:10px;--t:9px;--x:32px}.f2{left:40%;bottom:-6%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body ontouchstart="">
 <header class="hero">
-  <nav aria-label="바로가기"><a href="#how">플레이</a><a href="#maps">맵</a><a href="#crew">캐릭터</a><a href="#modes">모드</a><a href="https://www.youtube.com/@rayandblock" target="_blank" rel="noopener">유튜브</a></nav>
+  <nav aria-label="바로가기"><a href="#how">플레이</a><a href="#maps">맵</a><a href="#crew">캐릭터</a><a href="#modes">모드</a><a href="https://www.youtube.com/@rayandblock" target="_blank" rel="noopener">유튜브</a><button type="button" id="lang"></button></nav>
   <h1><img src="img/logo.webp" alt="Ever Farther" width="1000" height="343"></h1>
   <p class="tag">장애물을 피해, 누구보다 더 멀리</p>
   <a class="demo" href="play/">데모 플레이</a>
@@ -86,7 +88,7 @@ footer{background:var(--ink);color:#c4d3e3;text-align:center;font-size:15px;padd
 </header>
 <main>
 <section class="band how" id="how"><div class="in">
-  <figure class="film"><video id="film" src="img/play.mp4" poster="img/play-poster.webp" width="1044" height="672" muted loop playsinline preload="metadata" aria-label="드라고가 별빛 해변과 바다 동굴을 나는 실제 게임 영상"></video><button type="button" id="filmBtn" aria-label="영상 재생"></button></figure>
+  <figure class="film"><video id="film" src="img/play.mp4" poster="img/play-poster.webp" width="1044" height="672" muted loop playsinline preload="metadata" aria-label="실제 게임 플레이 영상"></video><button type="button" id="filmBtn" aria-label="영상 재생"></button></figure>
   <div><h2>누르면 뜨고, 떼면 내려갑니다</h2>
   <ul><li><b>스킬 세 가지</b>마나를 모아 스킬을 사용하세요.</li><li><b>탑승 시스템</b>토네이도, 고래, 우주선, 썰매를 타면 빠르고 안전하게 나아갑니다.</li></ul></div>
 </div></section>
@@ -115,6 +117,20 @@ footer{background:var(--ink);color:#c4d3e3;text-align:center;font-size:15px;padd
 <script>
 {
 const $=id=>document.getElementById(id);
+// 한영 전환: 화면의 한글을 아래 사전으로 바꿈. 고른 언어는 데모와 같은 곳(efLang)에 저장, 처음 온 사람은 브라우저 언어를 따름
+const EN={'바로가기':'Shortcuts','플레이':'Play','맵':'Maps','캐릭터':'Crew','모드':'Modes','유튜브':'YouTube','장애물을 피해, 누구보다 더 멀리':'Dodge obstacles and fly farther than anyone','데모 플레이':'Play Demo',
+'실제 게임 플레이 영상':'Gameplay video','영상 재생':'Play video','영상 멈춤':'Pause video','누르면 뜨고, 떼면 내려갑니다':'Hold to rise, release to fall','스킬 세 가지':'Three skills','마나를 모아 스킬을 사용하세요.':'Collect mana to use your skills.','탑승 시스템':'Rides','토네이도, 고래, 우주선, 썰매를 타면 빠르고 안전하게 나아갑니다.':'Hop on a tornado, whale, spaceship or sleigh to move fast and safely.',
+'숲에서 시작해 모든 장소를 비행':'Start in the forest and fly everywhere','울창한 숲 비행':'Lush forest flight','얼음 협곡 비행':'Ice canyon flight','사암 협곡 비행':'Sandstone canyon flight','우주정거장 비행':'Space station flight','공동묘지 비행':'Graveyard flight','용암 화산 비행':'Lava volcano flight','별빛 해변 비행':'Starlit beach flight','눈 쌓인 마을 비행':'Snowy village flight',
+'날아오르는 느낌이 다른 캐릭터들':'Every character flies differently','레이':'Ray','민첩한 가오리':'Nimble stingray','투투':'Tutu','사뿐한 고양이':'Light-footed cat','블록':'Block','무거운 골렘':'Heavy golem','프라임':'Prime','강철 전투기':'Steel fighter','부비':'Boo','가벼운 유령':'Weightless ghost','오퍼스':'Opus','말랑한 문어':'Squishy octopus',
+'함께 달리거나, 혼자 모험하거나':'Race together or adventure alone','멀티플레이':'Multiplayer','최대 4명이 같은 코스를 달립니다. 개인전과 팀전이 있고, 빈자리는 봇으로 채울 수 있습니다.':'Up to 4 players race on the same course, solo or in teams. Bots can fill empty slots.','모험':'Adventure','챕터마다 별을 모아 새로운 지역과 동료를 만납니다.':'Collect stars in each chapter to reach new regions and meet new crew.','자유 비행':'Free Flight','모험에서 연 맵과 캐릭터로 봇과 겨루며 내 최고 거리를 넘어 봅니다.':'Race bots with the maps and characters you unlocked in Adventure and beat your best distance.',
+'숲에서 네 캐릭터가 함께 달리는 멀티플레이 화면':'Multiplayer: four characters racing through the forest','눈 쌓인 마을에서 탐사 임무를 하는 모험 화면':'Adventure: an exploration mission in the snowy village','별빛 해변에서 봇과 겨루는 자유 비행 화면':'Free Flight: racing bots on the starlit beach',
+'로드맵':'Roadmap','완료':'Done','웹 데모 공개':'Web demo','지금':'Now','정식판 제작':'Full game','다음':'Next','테스트 플레이':'Playtest','목표':'Goal','정식 출시':'Release','현재 개발 중입니다':'Currently in development','출시 소식은 이곳에서 알려 드립니다':'Release news will be posted here','유튜브 채널':'YouTube Channel','Ever Farther · 화면은 개발 중인 버전이며 바뀔 수 있습니다.':'Ever Farther · Screens are from a version in development and may change.','© 2026 Ray & Block. 무단 복제·배포 금지':'© 2026 Ray & Block. All rights reserved.'};
+let lang='ko';try{lang=localStorage.getItem('efLang')||(/^ko/i.test(navigator.language)?'ko':'en')}catch(e){}
+const t=k=>lang==='en'&&EN[k]||k,texts=[];
+const speak=()=>{if(!texts.length){const w=document.createTreeWalker(document.body,4,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.id==='mapDesc'?2:1);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(/[가-힣]/.test(k))texts.push([k,v=>n.data=v])}
+    for(const e of document.querySelectorAll('[aria-label],[alt]'))for(const a of ['aria-label','alt']){const k=e.getAttribute(a);if(k&&/[가-힣]/.test(k)&&e.id!=='filmBtn')texts.push([k,v=>e.setAttribute(a,v)])}}
+  for(const [k,set] of texts)set(t(k));document.documentElement.lang=lang;$('lang').textContent=lang==='en'?'KO':'EN';$('lang').setAttribute('aria-label',lang==='en'?'한국어로 보기':'View in English');
+  try{localStorage.setItem('efLang',lang)}catch(e){}};
 const maps=[['FOREST','울창한 숲 비행','ray'],['GLACIER','얼음 협곡 비행','tutu'],['DESERT','사암 협곡 비행','golem'],['STATION','우주정거장 비행','prime'],['GRAVEYARD','공동묘지 비행','boo'],['MAGMA','용암 화산 비행','ray'],['STARSHORE','별빛 해변 비행','opus'],['YULETIDE','눈 쌓인 마을 비행','tutu']];
 const size={ray:85.5,tutu:69.5,golem:83.5,prime:91,boo:83.5,opus:72}; // 게임 속 너비(화면 높이 600 기준)
 const crew=[['ray','레이','민첩한 가오리'],['tutu','투투','사뿐한 고양이'],['golem','블록','무거운 골렘'],['prime','프라임','강철 전투기'],['boo','부비','가벼운 유령'],['opus','오퍼스','말랑한 문어']];
@@ -133,13 +149,14 @@ const flow=()=>{const h=$('stage').clientHeight,w=Math.round(h*1.75),n=Math.ceil
     if(run[id])run[id].cancel();run[id]=null;if(!calm.matches){run[id]=l.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-w}px,0,0)`}],{duration:ms,iterations:Infinity});run[id].currentTime=t}}};
 // 플레이 영상: 화면에 보일 때만 소리 없이 재생. 누르면 멈춤/재생. "동작 줄이기"면 누를 때만
 const film=$('film'),btn=$('filmBtn');let hold=calm.matches,seen=false;film.muted=true;
-const roll=()=>{if(seen&&!hold)film.play().catch(()=>{});else film.pause()},mark=()=>{btn.classList.toggle('on',!film.paused);btn.setAttribute('aria-label',film.paused?'영상 재생':'영상 멈춤')};
+const roll=()=>{if(seen&&!hold)film.play().catch(()=>{});else film.pause()},mark=()=>{btn.classList.toggle('on',!film.paused);btn.setAttribute('aria-label',t(film.paused?'영상 재생':'영상 멈춤'))};
 film.onplay=film.onpause=mark;film.onclick=btn.onclick=()=>{hold=!film.paused;roll()};
 const eye=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;roll()},{threshold:.25});eye.observe(film);
 let now=-1,wide=0;
 const show=async i=>{now=i;[...$('pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));await load(i);
   await Promise.all(['bg','mid'].map(p=>{const m=new Image;m.src=file(p,i);return m.decode().catch(()=>{})}));if(now!==i)return;
-  const c=maps[i][2];$('bg').dataset.src=file('bg',i);$('mid').dataset.src=file('mid',i);flow();$('pilot').style.backgroundImage=`url(${fly(i)})`;$('pilot').parentNode.style.setProperty('--n',c==='ray'||c==='opus'?96:100);$('mapName').textContent=maps[i][0];$('mapDesc').textContent=maps[i][1]};
+  const c=maps[i][2];$('bg').dataset.src=file('bg',i);$('mid').dataset.src=file('mid',i);flow();$('pilot').style.backgroundImage=`url(${fly(i)})`;$('pilot').parentNode.style.setProperty('--n',c==='ray'||c==='opus'?96:100);$('mapName').textContent=maps[i][0];$('mapDesc').textContent=t(maps[i][1])};
+speak();mark();$('lang').onclick=()=>{lang=lang==='en'?'ko':'en';speak();mark();$('mapDesc').textContent=t(maps[now][1])};
 [...$('pick').children].forEach((b,i)=>{b.onclick=()=>show(i);b.onpointerenter=()=>load(i)});show(0);
 addEventListener('resize',()=>{const w=innerWidth;if(w!==wide){wide=w;flow()}});calm.onchange=flow;
 addEventListener('load',async()=>{for(let i=1;i<maps.length;i++)await load(i)});

@@ -1,0 +1,20 @@
+@font-face{font-family: 'Jua'; src: url('fonts/Jua-subset.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap;}
+:root{--ef-edge: #0a1a33; --ef-edge-soft: #0d2342; --ef-font: 'Jua', 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', sans-serif;}
+html body,html body button,html body input,html body select,html body textarea{font-family: var(--ef-font);}
+html body{font-weight: 400;}
+html body button,html body .ef-menu-btn,html body .ef-seg-btn,html body .ef-sub-screen-title{font-weight: 400;}
+.ef-menu-btn:not(.ef-skill-btn),.ef-seg-btn{border-color: var(--ef-edge) !important; outline: 3px solid var(--ef-edge); outline-offset: -3px; -webkit-text-stroke: 3px var(--ef-edge); paint-order: stroke fill; color: #fff !important; text-shadow: 0 2px 0 var(--ef-edge);}
+.ef-menu-btn:not(.ef-skill-btn):hover,.ef-seg-btn:hover{border-color: var(--ef-edge) !important; filter: brightness(1.1);}
+.ef-menu-btn:not(.ef-skill-btn),.ef-menu-btn:not(.ef-skill-btn):hover,.ef-menu-btn:not(.ef-skill-btn):focus,.ef-menu-btn:not(.ef-skill-btn):active,.ef-seg-btn,.ef-seg-btn:hover,.ef-seg-btn:focus,.ef-seg-btn:active,.ef-seg-btn.selected{text-shadow: 0 2px 0 var(--ef-edge) !important;}
+.ef-menu-btn:not(.ef-skill-btn):disabled{-webkit-text-stroke-color: #3b4a60;}
+.ef-sub-screen-box,.ef-panel{border-color: var(--ef-edge) !important; outline: 4px solid var(--ef-edge); outline-offset: -4px;}
+.ef-character-card,.ef-room-head,.ef-slot{outline: 3px solid var(--ef-edge); outline-offset: -3px;}
+.ef-slot.empty{outline: none;}
+.ef-cos-tab{outline: 2px solid var(--ef-edge); outline-offset: -2px;}
+.ef-cos-tab{border-color: var(--ef-edge);}
+.ef-sub-screen-title{color: var(--ef-amber); -webkit-text-stroke: 4px var(--ef-edge); paint-order: stroke fill;}
+*{scrollbar-width: thin; scrollbar-color: var(--ef-glass-border) transparent;}
+*::-webkit-scrollbar{width: 5px; height: 5px;}
+*::-webkit-scrollbar-thumb{background: var(--ef-glass-border); border-radius: 3px;}
+*::-webkit-scrollbar-track{background: transparent;}
+

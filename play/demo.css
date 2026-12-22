@@ -1,0 +1,5 @@
+.ef-tile-lock,.ef-slot-orbs,.ef-tier-tag,.ef-mpres-score,.ef-story-free-result .ef-result-log,.ef-settings-save{display: none !important;}
+.ef-demo-note{margin-top: 14px; font-size: 14px; color: #fff; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.7);}
+#help-screen .ef-sub-screen-box,#help-screen .ef-tabbed,#help-screen .ef-help-list{height: auto !important; min-height: 0 !important; flex: 0 1 auto !important;}
+#help-screen .ef-sub-screen-box{width: min(560px, 92vw) !important;}
+

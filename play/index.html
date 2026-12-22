@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ever Farther Demo</title><meta name="robots" content="noindex">
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="./images/icon_block_180.png">
+    <link rel="stylesheet" href="lib/touch-guard.css?v=677a16baea">
+    <script src="lib/touch-guard.js?v=1b6271d68b" defer></script>
+    <link rel="stylesheet" href="style.css?v=d9383f2e34">
+    <link rel="stylesheet" href="theme.css?v=fa604012a4">
+    <link rel="stylesheet" href="theme_cartoon.css?v=add8f915da">
+    <link rel="stylesheet" href="components.css?v=a062075813">
+    <link rel="stylesheet" href="story.css?v=f563e58c60">
+    <link rel="preload" as="image" href="./images/logo_everfarther.webp">
+    <link rel="preload" as="image" href="./images/bg_title_land_v3.webp">
+    <link rel="stylesheet" href="lib/fontawesome/css/all.min.css?v=427a692f7f">
+    <script src="lib/pixi.min.js?v=262909b145"></script>
+    <script src="lib/pixi-sound.js?v=c9971b19fb"></script>
+<link rel="stylesheet" href="demo.css?v=fecce7d9b7"><script src="shim.js?v=399535038f"></script>
+</head>
+<body>
+    <div id="intro-fade-overlay"></div>
+    <div id="mapTitleCard" class="ef-map-title-card" aria-hidden="true" data-i18n-skip></div>
+    <div id="loading-screen" class="loading-screen">
+        <div class="stage">
+            <img class="ef-logo" src="./images/logo_everfarther.webp" alt="Ever Farther Side-Scrolling Flight Action" decoding="async">
+            <div class="loader">
+                <div class="bar-track"><div id="gauge-bar" class="bar-fill"></div></div>
+                <div class="loader-label">하늘로 날아오르는 중&hellip;</div>
+            </div>
+        </div>
+    </div>
+    <script src="i18n.js?v=b9d9c2601b"></script>
+    <div id="title-screen" class="ef-title-screen">
+        <img class="ef-logo" src="./images/logo_everfarther.webp" alt="Ever Farther Side-Scrolling Flight Action" decoding="async">
+        <div class="ef-title-menu">
+            <div id="titleTiles" class="ef-title-tiles">
+                <button id="freeFlightBtn" style="--tile-img:url('./images/tile_story.webp');" class="ef-title-tile ef-tile-free locked" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i><span>플레이</span><b class="ef-tile-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i></b></button>
+            </div>
+            <div class="ef-title-row">
+                <button id="helpBtn" class="ef-menu-btn" type="button" title="설명" aria-label="설명"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button>
+                <button id="settingsBtn" class="ef-menu-btn" type="button" title="설정" aria-label="설정"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+</div><div class="ef-demo-note">데모 버전입니다. 기록은 이 기기에만 저장됩니다.</div></div></div>
+    <div id="storyroom-screen" class="ef-title-screen ef-select-screen" style="display:none;">
+        <div id="srBgFar" class="ef-select-bg-far"></div>
+        <div id="srBgNear" class="ef-select-bg-near"></div>
+        <div class="ef-select-overlay"></div>
+        <button id="storyRoomRecordsBtn" class="ef-menu-btn ef-icon-btn ef-title-sound-btn ef-lb-open-btn" type="button" title="내 기록" aria-label="내 기록" style="display:none;"><i class="fa-solid fa-trophy" aria-hidden="true"></i></button>
+        <button id="soundToggleBtnStoryRoom" class="ef-menu-btn ef-icon-btn ef-settings-open ef-title-sound-btn" type="button" title="설정" aria-label="설정"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+        <div class="ef-select-content ef-lobby-content">
+            <div class="ef-title-tag">방</div>
+            <div class="ef-room-scroll">
+            <div class="ef-room-head">
+                <div class="ef-room-map-thumb"><img id="srHeadThumb" alt=""></div>
+                <div class="ef-room-head-main">
+                    <div id="srHeadTitle" class="ef-room-title"></div>
+                    <div class="ef-room-head-sub"><span><i class="fa-solid fa-flag-checkered"></i><span id="srHeadMode" class="ef-mode-tag"></span></span><span><i class="fa-solid fa-map"></i><span id="srHeadMap"></span></span><span><i class="fa-solid fa-users"></i><span id="srHeadCount"></span></span></div>
+                    <div id="srGoal" class="ef-story-goal"></div>
+                </div>
+            </div>
+            <div class="ef-room-charsel">
+                <div class="ef-room-charsel-label"><i class="fa-solid fa-user"></i> 내 캐릭터</div>
+                <div id="srCharList" class="ef-character-list"></div>
+            </div>
+            <div id="srSlots" class="ef-room-slots"></div>
+            <div id="srHint" class="ef-room-hint"></div>
+            </div>
+            <div class="ef-select-actions ef-lobby-back ef-room-actions">
+                <button id="srLeaveBtn" class="ef-menu-btn" type="button">뒤로가기</button>
+                <button id="srStartBtn" class="ef-menu-btn ef-menu-btn-primary" type="button">시작하기</button>
+            </div>
+        </div>
+    </div>
+    <div id="settings-screen" class="ef-sub-screen" style="display:none;">
+        <div class="ef-sub-screen-box ef-settings-box">
+            <div class="ef-sub-screen-title"><i class="fa-solid fa-gear"></i> 설정</div>
+            <div class="ef-settings-row"><span class="ef-settings-label"><i class="fa-solid fa-language" aria-hidden="true"></i> 언어</span>
+                <span class="ef-settings-ctl"><button id="settingsLangKo" class="ef-seg-btn" type="button" data-lang="ko" data-i18n-skip>한국어</button><button id="settingsLangEn" class="ef-seg-btn" type="button" data-lang="en" data-i18n-skip>English</button></span></div>
+            <div class="ef-settings-row" data-snd="bgm"><span class="ef-settings-label"><i class="fa-solid fa-music" aria-hidden="true"></i> 배경음악</span>
+                <span class="ef-settings-ctl"><input id="settingsBgmVol" class="ef-settings-range" type="range" min="0" max="100" step="5" aria-label="배경음악 크기"><span id="settingsBgmPct" class="ef-settings-state" data-i18n-skip></span><button id="settingsBgmBtn" class="ef-seg-btn ef-settings-onoff" type="button"></button></span></div>
+            <div class="ef-settings-row" data-snd="sfx"><span class="ef-settings-label"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> 효과음</span>
+                <span class="ef-settings-ctl"><input id="settingsSfxVol" class="ef-settings-range" type="range" min="0" max="100" step="5" aria-label="효과음 크기"><span id="settingsSfxPct" class="ef-settings-state" data-i18n-skip></span><button id="settingsSfxBtn" class="ef-seg-btn ef-settings-onoff" type="button"></button></span></div>
+            <div id="settingsFsRow" class="ef-settings-row"><span class="ef-settings-label"><i class="fa-solid fa-expand" aria-hidden="true"></i> 전체 화면</span>
+                <span class="ef-settings-ctl"><button id="settingsFsBtn" class="ef-seg-btn ef-settings-onoff" type="button"></button></span></div>
+            <div id="settingsRetroRow" class="ef-settings-row"><span class="ef-settings-label"><i class="fa-solid fa-tv" aria-hidden="true"></i> 레트로 필터</span>
+                <span class="ef-settings-ctl"><input id="settingsRetroVol" class="ef-settings-range" type="range" min="0" max="100" step="5" aria-label="레트로 필터 세기"><span id="settingsRetroPct" class="ef-settings-state" data-i18n-skip></span><button id="settingsRetroBtn" class="ef-seg-btn ef-settings-onoff" type="button"></button></span></div>   
+            <div id="settingsFilmRow" class="ef-settings-row"><span class="ef-settings-label"><i class="fa-solid fa-film" aria-hidden="true"></i> 필름 효과</span>
+                <span class="ef-settings-ctl"><input id="settingsFilmVol" class="ef-settings-range" type="range" min="0" max="100" step="5" aria-label="필름 효과 세기"><span id="settingsFilmPct" class="ef-settings-state" data-i18n-skip></span><button id="settingsFilmBtn" class="ef-seg-btn ef-settings-onoff" type="button"></button></span></div>   
+            <div class="ef-settings-row ef-settings-save"><span class="ef-settings-label"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> 진행 저장</span></div>
+            <button id="settingsCloseBtn" class="ef-menu-btn ef-menu-btn-primary" type="button">확인</button>
+        </div>
+    </div>
+    <div id="help-screen" class="ef-sub-screen" style="display:none;">
+        <div class="ef-sub-screen-box">
+            <div class="ef-sub-screen-title"><i class="fa-solid fa-circle-info"></i> 설명</div>
+            <div class="ef-tabbed">   
+            <div class="ef-help-list">
+<div class="ef-help-section" data-help-tab="controls"><div class="ef-help-section-title">조작</div>
+<p>PC: 클릭이나 ↑ 키로 상승(떼면 하강), 스페이스바 가속, A·S·D 스킬, Q 포기</p>
+<p>폰: 화면 아래 상승·가속 버튼과 스킬 버튼</p></div>
+<div class="ef-help-section" data-help-tab="controls"><div class="ef-help-section-title">기본 규칙</div>
+<p>장애물을 피해 멀리 날아갑니다. 날아가는 동안 체력이 조금씩 줄고, 0이 되면 추락합니다.</p></div>
+<div class="ef-help-section" data-help-tab="controls"><div class="ef-help-section-title">스킬</div>
+<p>파란 물약으로 마나를 모아 회복·자석·보호막을 씁니다.</p></div>
+</div></div>
+            <button id="helpCloseBtn" class="ef-menu-btn ef-menu-btn-primary">확인</button>
+        </div>
+    </div>
+    <div id="game-ui" style="display:none;">
+        <div id="efFrameBg" class="ef-frame-bg"></div>
+        <div id="efFrameBg2" class="ef-frame-bg ef-frame-bg2"></div>
+        <div id="game-board" class="ef-game-board"></div>
+        <div id="game-view" class="ef-game-view">
+            <div class="ef-game-header">
+                <div class="ef-hud-item"><img class="ef-hud-icon ef-hud-icon-mana" src="./images/ui/hud_mana.png" alt="" decoding="async"> <span id="manaLabel">0</span>/50</div>
+            </div>
+            <div class="ef-header-actions">
+                <button id="soundToggleBtn" class="ef-menu-btn ef-icon-btn ef-settings-open" type="button" title="설정" aria-label="설정"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+                <button id="giveUpBtn" class="ef-menu-btn" type="button" title="포기(Q)" aria-label="포기하기"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></button>
+            </div>
+            <div id="timerHud" class="ef-timer-hud"><img class="ef-hud-icon ef-hud-icon-time" src="./images/ui/hud_time.png" alt="" decoding="async"> <span id="timerLabel">5:00</span></div>
+            <div id="mpRankHud" class="ef-mp-rank" style="display:none;"></div>
+            <div class="ef-spectate-vignette"></div>
+            <div id="spectateCurtain" class="ef-spectate-curtain"></div>
+            <div id="spectateBar" class="ef-spectate-bar" style="display:none;"><button id="spectatePrev" class="ef-spectate-btn" type="button" aria-label="이전 플레이어"><i class="fa-solid fa-chevron-left"></i></button><div class="ef-spectate-label"><span class="ef-spectate-tag">관전 중</span><span id="spectateName"></span></div><button id="spectateNext" class="ef-spectate-btn" type="button" aria-label="다음 플레이어"><i class="fa-solid fa-chevron-right"></i></button></div>
+            <button id="spectateLeave" class="ef-spectate-leave" type="button">나가기</button>
+            <div id="rightHud" class="ef-right-hud">
+                <div id="scoreHud" class="ef-score-hud"><img class="ef-hud-icon ef-hud-icon-score" src="./images/ui/hud_score.png" alt="" decoding="async"> <span id="scoreLabel">0</span></div>
+                <div id="distanceHud" class="ef-distance-hud"><img class="ef-hud-icon ef-hud-icon-distance" src="./images/ui/hud_distance.png" alt="" decoding="async"> <span id="distanceLabel">0</span>m</div>
+            </div>
+            <img id="countdownLights" class="ef-countdown-lights" alt="" style="display:none;" decoding="async">
+            <div id="countdownOverlay" class="ef-countdown" style="display:none;"></div>
+            <div class="ef-skill-actions">
+                <button id="skillHealBtn" class="ef-menu-btn ef-icon-btn ef-skill-btn" type="button" title="회복(A)"><img id="skillHealIcon" src="./images/skills/heal_inactive@2x.png" alt="회복"><span id="skillHealCd" class="ef-skill-cd"></span></button>
+                <button id="skillMagnetBtn" class="ef-menu-btn ef-icon-btn ef-skill-btn" type="button" title="자석(S)"><img id="skillMagnetIcon" src="./images/skills/magnet_inactive@2x.png" alt="자석"><span id="skillMagnetCd" class="ef-skill-cd"></span></button>
+                <button id="skillShieldBtn" class="ef-menu-btn ef-icon-btn ef-skill-btn" type="button" title="보호막(D)"><img id="skillShieldIcon" src="./images/skills/shield_inactive@2x.png" alt="보호막"><span id="skillShieldCd" class="ef-skill-cd"></span></button>
+            </div>
+        </div>
+        <div class="ef-mobile-controls">
+            <button id="specLeftBtn" class="ef-spec-btn" type="button" aria-label="이전 플레이어 관전" style="display:none;"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="spectateLeaveM" class="ef-spec-btn ef-spec-leave-m" type="button">나가기</button>
+            <div class="ef-boost-col">
+                <button id="boostBtn" class="ef-boost-btn" type="button" aria-label="가속"></button>
+            </div>
+            <button id="riseBtn" class="ef-boost-btn ef-rise-btn" type="button" aria-label="상승"></button>
+            <button id="specRightBtn" class="ef-spec-btn" type="button" aria-label="다음 플레이어 관전" style="display:none;"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+    <div id="ef-dialog" class="ef-sub-screen" style="display:none; z-index:2100;">
+        <div class="ef-sub-screen-box">
+            <div class="ef-sub-screen-title"><i id="efDialogIcon" class="fa-solid fa-lock"></i> <span id="efDialogTitle"></span></div>
+            <div id="efDialogDesc" class="ef-title-desc"></div>
+            <div class="ef-btn-row" style="display:flex; gap:10px; width:100%;">
+                <button id="efDialogCancel" class="ef-menu-btn" style="flex:1;" type="button">취소</button>
+                <button id="efDialogOk" class="ef-menu-btn ef-menu-btn-primary" style="flex:1;" type="button">확인</button>
+            </div>
+        </div>
+    </div>
+    <div id="giveup-confirm" class="ef-sub-screen" style="display:none;">
+        <div class="ef-sub-screen-box">
+            <div class="ef-sub-screen-title"><i class="fa-solid fa-flag"></i> 포기하시겠습니까?</div>
+            <div class="ef-title-desc">지금까지의 비행 기록은 저장되지 않고 방으로 돌아갑니다.</div>
+            <div class="ef-btn-row" style="display:flex; gap:10px; width:100%;">
+                <button id="giveUpCancelBtn" class="ef-menu-btn" style="flex:1;">계속하기</button>
+                <button id="giveUpConfirmBtn" class="ef-menu-btn ef-menu-btn-primary" style="flex:1;">포기하기</button>
+            </div>
+        </div>
+    </div>
+    <div id="spectate-leave-confirm" class="ef-sub-screen" style="display:none; z-index:2100;">
+        <div class="ef-sub-screen-box">
+            <div class="ef-sub-screen-title"><i class="fa-solid fa-right-from-bracket"></i> 나가시겠습니까?</div>
+            <div id="specLeaveDesc" class="ef-title-desc">관전을 끝내고 결과창으로 이동합니다.</div>
+            <div class="ef-btn-row" style="display:flex; gap:10px; width:100%;">
+                <button id="specLeaveCancelBtn" class="ef-menu-btn" style="flex:1;" type="button">계속하기</button>
+                <button id="specLeaveConfirmBtn" class="ef-menu-btn ef-menu-btn-primary" style="flex:1;" type="button">나가기</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js?v=5e12adc0d3"></script>
+    <link id="efBotWorkerSrc" rel="prefetch" as="script" href="bot.js?v=e90314648d">
+    <div id="efRotateBlock" role="alert" aria-live="polite"><div class="ef-rotate-box"><i class="fa-solid fa-mobile-screen-button ef-rotate-icon" aria-hidden="true"></i><div class="ef-rotate-title">가로로 돌려 주세요</div><div class="ef-rotate-desc">Ever Farther 는 가로 화면에서 플레이합니다</div></div></div>
+    <div id="efRetroFx" aria-hidden="true"></div>
+    <div id="efFilmTint" aria-hidden="true"></div><div id="efFilmLift" aria-hidden="true"></div>   
+    <div id="efFilmFx" aria-hidden="true"><i></i></div>      
+</body>
+</html>

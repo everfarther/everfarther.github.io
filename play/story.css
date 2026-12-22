@@ -1,0 +1,32 @@
+.ef-story-modal{z-index: 2500;}
+.ef-story-dialog{gap: 10px; max-height: calc(100 * var(--ef-vh, 1vh) - 40px); overflow-y: auto; width: min(92vw, 460px);}
+.ef-story-toast{position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); z-index: 4000; padding: 10px 18px; border-radius: 999px; background: rgba(10, 26, 51, 0.92); color: #fff; font-weight: 800; font-size: 14px; border: 2px solid var(--ef-amber); transition: opacity 0.3s;}
+.ef-story-toast.out{opacity: 0;}
+html[data-ef-story-text="s"]{--ef-story-fs: 13px;}
+html[data-ef-story-text="m"]{--ef-story-fs: 16px;}
+html[data-ef-story-text="l"]{--ef-story-fs: 20px;}
+.ef-story-res-actions{display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;}
+.ef-story-rec-note{font-size: 12px; color: var(--ef-text-dim);}
+.ef-story-dialog > *{width: 100%; box-sizing: border-box;}
+.ef-story-res-actions{flex-direction: column; align-items: stretch;}
+.ef-story-res-actions .ef-menu-btn{width: 100%;}
+@media (min-width: 701px){.ef-story-res-actions{flex-direction: row;}
+ }
+.ef-story-modal .ef-sub-screen-title{text-align: center; justify-content: center;}
+.ef-story-modal .ef-story-rec-note{text-align: center;}
+body .ef-story-dialog > :not(.ef-btn-row) .ef-menu-btn[type]:not(.ef-seg-btn):not(.ef-story-buy){padding-top: 5px !important; padding-bottom: 9px !important;}
+body .ef-story-dialog .ef-menu-btn.ef-seg-btn[type]{padding-top: 0 !important; padding-bottom: 4px !important;}
+.ef-story-goal{display: flex; flex-direction: column; gap: 2px; margin-top: 4px; text-align: left;}
+.ef-story-goal b{font-size: 13px; font-weight: 800; color: var(--ef-text);}
+.ef-story-goal small{display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--ef-text-dim);}
+.ef-story-goal small em{font-style: normal;}
+.ef-story-goal b{display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;}
+#storyroom-screen .ef-room-head-sub{display: none;}
+#storyroom-screen .ef-story-goal{display: none;}
+@media (orientation: portrait){#storyroom-screen .ef-room-head-main{gap: 0;}
+#storyroom-screen .ef-room-head{padding-top: 4px; padding-bottom: 4px; min-height: 0;}
+#storyroom-screen .ef-story-goal{margin-top: 2px; gap: 1px;}
+
+}
+html,body,#storyroom-screen{-webkit-text-size-adjust: 100%; text-size-adjust: 100%;}
+

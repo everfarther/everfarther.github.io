@@ -1,0 +1,18 @@
+
+:where(html, body) {
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+:where(button, [role="button"], a, canvas, img, svg, label, summary) {
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+:where(button, [role="button"], a) > :where(*) { pointer-events: none; } 
+:where(img) { -webkit-user-drag: none; user-drag: none; }
+:where(input, textarea, [contenteditable], .selectable) {
+    -webkit-user-select: text; user-select: text;
+    -webkit-touch-callout: default;
+}

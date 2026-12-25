@@ -37,7 +37,7 @@
         const show = () => { if (over || el.classList.contains('on')) return; clearTimeout(t); void img.offsetWidth; el.classList.add('on'); t = setTimeout(() => { el.classList.add('off'); t = setTimeout(end, 1100); }, 2300); };
         if (navigator.webdriver && !/[?&]studio=1\b/.test(location.search)) { el.remove(); return; }
         window.addEventListener('load', (e) => { if (!ready) { held = true; e.stopImmediatePropagation(); } });
-        t = setTimeout(end, 3000); el.addEventListener('pointerdown', end); img.addEventListener('error', end);
+        t = setTimeout(end, 3000); img.addEventListener('error', end);
         if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show);
     })();
     </script>
